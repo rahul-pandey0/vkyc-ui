@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block title %}Verification Results - VKYC{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>VKYC Verification Results
+                </h4>
+            </div>
+            <div class="card-body">
+                <!-- Overall Status -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div id="overallStatus" class="alert alert-success text-center">
+                            <i class="fas fa-check-circle fa-3x mb-3"></i>
+                            <h4 class="mb-2">Verification Successful</h4>
+                            <p class="mb-0">Identity verification completed with high confidence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Checks -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-list-check me-2"></i>Verification Checks
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="check-item d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="fas fa-video me-2"></i>Video Quality
+                                    </div>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i>Passed
+                                    </span>
+                                </div>
+                                
+                                <div class="check-item d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="fas fa-eye me-2"></i>Face Detection
+                                    </div>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i>Passed
+                                    </span>
+                                </div>
+                                
+                                <div class="check-item d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="fas fa-heartbeat me-2"></i>Liveness Detection
+                                    </div>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i>Passed
+                                    </span>
+                                </div>
+                                
+                                <div class="check-item d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <i class="fas fa-id-card me-2"></i>Document Present
+                                    </div>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check me-1"></i>Passed
+                                    </span>
+                                </div>
+                                
+                                <div class="check-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-microphone me-2"></i>Audio Quality
+                                    </div>
+                                    <span class="badge bg-warning">
+                                        <i class="fas fa-exclamation me-1"></i>Review
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-percentage me-2"></i>Confidence Scores
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Face Detection</span>
+                                        <span class="fw-bold">95%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Liveness Check</span>
+                                        <span class="fw-bold">88%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Document Verification</span>
+                                        <span class="fw-bold">92%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-success" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span>Audio Quality</span>
+                                        <span class="fw-bold">72%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar bg-warning" style="width: 72%"></div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="text-center">
+                                    <h5 class="mb-0">Overall Score</h5>
+                                    <h2 class="text-success">87%</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Information -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>Detailed Analysis
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <h6>Video Information</h6>
+                                        <ul class="list-unstyled">
+                                            <li><strong>Filename:</strong> {{ filename }}</li>
+                                            <li><strong>Processing Time:</strong> <span id="processingTime">2.3 seconds</span></li>
+                                            <li><strong>Analysis Date:</strong> <span id="analysisDate"></span></li>
+                                            <li><strong>Video Duration:</strong> <span id="videoDuration">45 seconds</span></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <h6>Customer Information</h6>
+                                        <ul class="list-unstyled" id="customerInfo">
+                                            <li><strong>Name:</strong> <span id="customerName">Loading...</span></li>
+                                            <li><strong>Document Type:</strong> <span id="documentType">National ID Card</span></li>
+                                            <li><strong>Email:</strong> <span id="customerEmail">Loading...</span></li>
+                                            <li><strong>Purpose:</strong> <span id="verificationPurpose">Loading...</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                            <div>
+                                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                                    <i class="fas fa-home me-2"></i>Back to Dashboard
+                                </a>
+                                <a href="{{ url_for('upload_page') }}" class="btn btn-primary">
+                                    <i class="fas fa-upload me-2"></i>New Verification
+                                </a>
+                            </div>
+                            <div>
+                                <button class="btn btn-info" onclick="downloadReport()">
+                                    <i class="fas fa-download me-2"></i>Download Report
+                                </button>
+                                <button class="btn btn-success" onclick="shareResults()">
+                                    <i class="fas fa-share me-2"></i>Share Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-check-circle me-2"></i>Verification Complete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Your VKYC verification has been completed successfully!</p>
+                <p>You can now download your verification report or proceed with your application.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" onclick="downloadReport()">Download Report</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current date
+    document.getElementById('analysisDate').textContent = new Date().toLocaleString();
+    
+    // Load results from your processing endpoint
+    loadVerificationResults();
+    
+    // Show success modal after a delay
+    setTimeout(() => {
+        new bootstrap.Modal(document.getElementById('successModal')).show();
+    }, 1000);
+});
+
+function loadVerificationResults() {
+    // Load results from your processing endpoint
+    // fetch(`/process/{{ filename }}`)
+    //     .then(response => response.json())
+    //     .then(data => {
+    //         updateResultsDisplay(data);
+    //         loadCustomerData(data);
+    //     })
+    //     .catch(error => {
+    //         console.error('Error loading results:', error);
+    //     });
+    
+    // For now, we'll use mock data
+    const mockResults = {
+        overall_status: 'passed',
+        confidence: 87,
+        checks: {
+            video_quality: true,
+            face_detected: true,
+            liveness_detected: true,
+            document_present: true,
+            audio_quality: false
+        },
+        confidence_scores: {
+            face_detection: 95,
+            liveness_check: 88,
+            document_verification: 92,
+            audio_quality: 72
+        },
+        customer_data: {
+            first_name: 'John',
+            last_name: 'Doe',
+            email: 'john.doe@email.com',
+            id_type: 'passport',
+            purpose: 'banking'
+        }
+    };
+    
+    updateResultsDisplay(mockResults);
+    loadCustomerData(mockResults.customer_data);
+}
+
+function updateResultsDisplay(results) {
+    // Update overall status
+    const overallStatus = document.getElementById('overallStatus');
+    if (results.overall_status === 'passed') {
+        overallStatus.className = 'alert alert-success text-center';
+        overallStatus.innerHTML = `
+            <i class="fas fa-check-circle fa-3x mb-3"></i>
+            <h4 class="mb-2">Verification Successful</h4>
+            <p class="mb-0">Identity verification completed with ${results.confidence}% confidence</p>
+        `;
+    } else {
+        overallStatus.className = 'alert alert-warning text-center';
+        overallStatus.innerHTML = `
+            <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+            <h4 class="mb-2">Verification Requires Review</h4>
+            <p class="mb-0">Some checks need manual review</p>
+        `;
+    }
+    
+    // Update confidence scores
+    updateProgressBar('Face Detection', results.confidence_scores.face_detection);
+    updateProgressBar('Liveness Check', results.confidence_scores.liveness_check);
+    updateProgressBar('Document Verification', results.confidence_scores.document_verification);
+    updateProgressBar('Audio Quality', results.confidence_scores.audio_quality);
+}
+
+function updateProgressBar(label, percentage) {
+    // This would update the actual progress bars based on real results
+    console.log(`${label}: ${percentage}%`);
+}
+
+function loadCustomerData(customerData) {
+    if (customerData) {
+        document.getElementById('customerName').textContent = 
+            `${customerData.first_name || ''} ${customerData.last_name || ''}`.trim() || 'Not provided';
+        document.getElementById('customerEmail').textContent = customerData.email || 'Not provided';
+        document.getElementById('documentType').textContent = 
+            customerData.id_type ? customerData.id_type.replace('_', ' ').toUpperCase() : 'Not specified';
+        document.getElementById('verificationPurpose').textContent = 
+            customerData.purpose ? customerData.purpose.charAt(0).toUpperCase() + customerData.purpose.slice(1) : 'Not specified';
+    } else {
+        // Default values when no customer data
+        document.getElementById('customerName').textContent = 'Not provided';
+        document.getElementById('customerEmail').textContent = 'Not provided';
+        document.getElementById('documentType').textContent = 'Not specified';
+        document.getElementById('verificationPurpose').textContent = 'Video only verification';
+    }
+}
+
+function downloadReport() {
+    // Implement report download functionality
+    // This should generate and download a PDF report
+    alert('Report download functionality - integrate with your backend');
+}
+
+function shareResults() {
+    // Implement results sharing functionality
+    if (navigator.share) {
+        navigator.share({
+            title: 'VKYC Verification Results',
+            text: 'Identity verification completed successfully',
+            url: window.location.href
+        });
+    } else {
+        // Fallback for browsers that don't support Web Share API
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Results URL copied to clipboard!');
+        });
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="hero-section text-center mb-5">
+                    <h1 class="display-4 mb-4">
+                        <i class="fas fa-shield-alt text-primary me-3"></i>
+                        Video KYC Platform
+                    </h1>
+                    <p class="lead text-muted">Secure, automated identity verification through video analysis</p>
+                    <div class="mt-4">
+                        <a href="{{ url_for('customer_form') }}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-user-plus me-2"></i>Start New KYC
+                        </a>
+                        <a href="{{ url_for('upload_page') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-upload me-2"></i>Upload Video Only
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div><div class="row">
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-user-plus fa-3x text-success"></i>
+                </div>
+                <h5 class="card-title">Complete KYC Process</h5>
+                <p class="card-text">Full customer onboarding with information forms, document collection, and video verification in one seamless process.</p>
+                <a href="{{ url_for('customer_form') }}" class="btn btn-success">
+                    <i class="fas fa-play me-2"></i>Start KYC
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-upload fa-3x text-primary"></i>
+                </div>
+                <h5 class="card-title">Video Upload Only</h5>
+                <p class="card-text">Quick video upload for existing customers. We support multiple video formats including MP4, AVI, and MOV.</p>
+                <a href="{{ url_for('upload_page') }}" class="btn btn-primary">
+                    <i class="fas fa-cloud-upload-alt me-2"></i>Upload Video
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-user-check fa-3x text-warning"></i>
+                </div>
+                <h5 class="card-title">AI Verification</h5>
+                <p class="card-text">Advanced AI algorithms analyze your video for liveness detection, face recognition, and document verification.</p>
+                <button class="btn btn-warning" disabled>
+                    <i class="fas fa-robot me-2"></i>Auto Process
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-8 mx-auto">
+        <div class="card bg-light">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>How VKYC Works
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-check text-success me-2"></i>What We Verify</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Live person detection</li>
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Face matching accuracy</li>
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Video quality assessment</li>
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Document authenticity</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-clock text-warning me-2"></i>Processing Time</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Upload: < 2 minutes</li>
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Analysis: 30-60 seconds</li>
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Results: Instant</li>
+                            <li><i class="fas fa-dot-circle text-primary me-2"></i>Report: PDF available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <i class="fas fa-lightbulb me-2"></i>
+            <strong>Pro Tip:</strong> For best results, ensure good lighting, stable camera position, and clear audio in your verification video.
+        </div>
+    </div>
+</div>
+{% endblock %}

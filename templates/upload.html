@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Video - VKYC{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-cloud-upload-alt me-2"></i>Upload Verification Video
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                    {% if session_id %}
+                        <input type="hidden" name="session_id" value="{{ session_id }}">
+                        <div class="alert alert-info mb-4">
+                            <i class="fas fa-user-check me-2"></i>
+                            <strong>Customer Information Received</strong> - Ready to upload verification video
+                        </div>
+                    {% endif %}
+                    <div class="mb-4">
+                        <label for="video" class="form-label fw-bold">Select Video File</label>
+                        <div class="upload-area border-2 border-dashed border-primary rounded p-4 text-center" id="uploadArea">
+                            <i class="fas fa-video fa-3x text-primary mb-3"></i>
+                            <h5>Drag and drop your video here</h5>
+                            <p class="text-muted">or click to browse files</p>
+                            <input type="file" class="form-control" id="video" name="video" accept=".mp4,.avi,.mov,.mkv,.webm" required style="display: none;">
+                            <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('video').click();">
+                                <i class="fas fa-folder-open me-2"></i>Browse Files
+                            </button>
+                        </div>
+                        <div class="form-text">
+                            Supported formats: MP4, AVI, MOV, MKV, WebM (Max size: 100MB)
+                        </div>
+                    </div>
+
+                    <div id="fileInfo" class="mb-3" style="display: none;">
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-file-video me-2"></i>Selected File:</h6>
+                            <p class="mb-1"><strong>Name:</strong> <span id="fileName"></span></p>
+                            <p class="mb-1"><strong>Size:</strong> <span id="fileSize"></span></p>
+                            <p class="mb-0"><strong>Type:</strong> <span id="fileType"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="consent" required>
+                            <label class="form-check-label" for="consent">
+                                I consent to the processing of my biometric data for identity verification purposes
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="terms" required>
+                            <label class="form-check-label" for="terms">
+                                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn" disabled>
+                            <i class="fas fa-upload me-2"></i>Upload and Process Video
+                        </button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </form>
+
+                <div id="uploadProgress" class="mt-3" style="display: none;">
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-center mt-2">Uploading video...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-camera me-2"></i>Video Requirements
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-success"><i class="fas fa-check-circle me-2"></i>Do</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Ensure good lighting on your face</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Hold your ID document clearly visible</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Speak clearly for audio verification</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Look directly at the camera</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Record in landscape orientation</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-danger"><i class="fas fa-times-circle me-2"></i>Don't</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-times text-danger me-2"></i>Use filters or effects</li>
+                            <li><i class="fas fa-times text-danger me-2"></i>Record in poor lighting</li>
+                            <li><i class="fas fa-times text-danger me-2"></i>Move the camera too much</li>
+                            <li><i class="fas fa-times text-danger me-2"></i>Cover your face or documents</li>
+                            <li><i class="fas fa-times text-danger me-2"></i>Record with background noise</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms of Service</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>By using this VKYC service, you agree to the following terms...</p>
+                <p>Your video data will be processed securely and deleted after verification unless required for compliance purposes.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Privacy Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>We are committed to protecting your privacy and personal data...</p>
+                <p>Biometric data is processed in compliance with applicable data protection regulations.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const videoInput = document.getElementById('video');
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInfo = document.getElementById('fileInfo');
+    const submitBtn = document.getElementById('submitBtn');
+    const consentCheck = document.getElementById('consent');
+    const termsCheck = document.getElementById('terms');
+
+    // Enable submit button only when all conditions are met
+    function checkSubmitConditions() {
+        const fileSelected = videoInput.files.length > 0;
+        const consentGiven = consentCheck.checked;
+        const termsAccepted = termsCheck.checked;
+        
+        submitBtn.disabled = !(fileSelected && consentGiven && termsAccepted);
+    }
+
+    // File input change handler
+    videoInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            displayFileInfo(file);
+            checkSubmitConditions();
+        }
+    });
+
+    // Checkbox change handlers
+    consentCheck.addEventListener('change', checkSubmitConditions);
+    termsCheck.addEventListener('change', checkSubmitConditions);
+
+    // Drag and drop functionality
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadArea.classList.add('border-success');
+    });
+
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('border-success');
+    });
+
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadArea.classList.remove('border-success');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            videoInput.files = files;
+            displayFileInfo(files[0]);
+            checkSubmitConditions();
+        }
+    });
+
+    function displayFileInfo(file) {
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileSize').textContent = formatFileSize(file.size);
+        document.getElementById('fileType').textContent = file.type;
+        fileInfo.style.display = 'block';
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // Form submission with progress
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        document.getElementById('uploadProgress').style.display = 'block';
+        submitBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}

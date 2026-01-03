@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Information - VKYC{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-plus me-2"></i>Customer Information
+                </h4>
+                <p class="mb-0 mt-2">Please provide your details to begin the video KYC verification process</p>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="customerForm">
+                    <div class="row">
+                        <!-- Personal Information -->
+                        <div class="col-lg-6">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-user me-2"></i>Personal Information
+                            </h5>
+                            
+                            <div class="mb-3">
+                                <label for="first_name" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="last_name" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="date_of_birth" class="form-label">Date of Birth *</label>
+                                <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="nationality" class="form-label">Nationality *</label>
+                                <select class="form-select" id="nationality" name="nationality" required>
+                                    <option value="">Select Nationality</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="IN">India</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="CN">China</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="col-lg-6">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-envelope me-2"></i>Contact Information
+                            </h5>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address *</label>
+                                <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label">City *</label>
+                                    <input type="text" class="form-control" id="city" name="city" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="postal_code" class="form-label">Postal Code *</label>
+                                    <input type="text" class="form-control" id="postal_code" name="postal_code" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="country" class="form-label">Country *</label>
+                                <select class="form-select" id="country" name="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="IN">India</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="CN">China</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Identity Document Information -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-id-card me-2"></i>Identity Document
+                            </h5>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="id_type" class="form-label">Document Type *</label>
+                                <select class="form-select" id="id_type" name="id_type" required>
+                                    <option value="">Select Document Type</option>
+                                    <option value="passport">Passport</option>
+                                    <option value="national_id">National ID Card</option>
+                                    <option value="drivers_license">Driver's License</option>
+                                    <option value="residence_permit">Residence Permit</option>
+                                    <option value="other">Other Government ID</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="mb-3">
+                                <label for="id_number" class="form-label">Document Number *</label>
+                                <input type="text" class="form-control" id="id_number" name="id_number" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Purpose of Verification -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="text-primary mb-3">
+                                <i class="fas fa-question-circle me-2"></i>Purpose of Verification
+                            </h5>
+                            
+                            <div class="mb-3">
+                                <label for="purpose" class="form-label">Why do you need identity verification? *</label>
+                                <select class="form-select" id="purpose" name="purpose" required>
+                                    <option value="">Select Purpose</option>
+                                    <option value="banking">Banking Services</option>
+                                    <option value="investment">Investment Account</option>
+                                    <option value="crypto">Cryptocurrency Exchange</option>
+                                    <option value="insurance">Insurance Application</option>
+                                    <option value="loan">Loan Application</option>
+                                    <option value="employment">Employment Verification</option>
+                                    <option value="government">Government Services</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consent and Privacy -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-shield-alt me-2"></i>Data Protection & Consent</h6>
+                                    
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="data_processing" required>
+                                        <label class="form-check-label" for="data_processing">
+                                            I consent to the processing of my personal data for identity verification purposes
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="biometric_consent" required>
+                                        <label class="form-check-label" for="biometric_consent">
+                                            I consent to the collection and processing of biometric data from my video
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="terms_agreement" required>
+                                        <label class="form-check-label" for="terms_agreement">
+                                            I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="age_confirmation" required>
+                                        <label class="form-check-label" for="age_confirmation">
+                                            I confirm that I am 18 years of age or older
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg" id="submitCustomerForm">
+                                    <i class="fas fa-arrow-right me-2"></i>Proceed to Video Upload
+                                </button>
+                                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms of Service</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>1. Acceptance of Terms</h6>
+                <p>By using this VKYC service, you agree to comply with these terms and conditions.</p>
+                
+                <h6>2. Data Processing</h6>
+                <p>Your personal and biometric data will be processed securely for identity verification purposes only.</p>
+                
+                <h6>3. Data Retention</h6>
+                <p>Video data will be retained for the minimum period required by applicable regulations and deleted thereafter.</p>
+                
+                <h6>4. User Responsibilities</h6>
+                <p>You are responsible for providing accurate information and ensuring the quality of your video submission.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Privacy Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Data Collection</h6>
+                <p>We collect personal information, identity documents, and biometric data necessary for verification.</p>
+                
+                <h6>Data Use</h6>
+                <p>Data is used solely for identity verification and compliance with regulatory requirements.</p>
+                
+                <h6>Data Security</h6>
+                <p>All data is encrypted and stored securely with industry-standard security measures.</p>
+                
+                <h6>Your Rights</h6>
+                <p>You have the right to access, correct, or delete your personal data in accordance with applicable laws.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('customerForm');
+    const submitBtn = document.getElementById('submitCustomerForm');
+    
+    // Form validation
+    form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            e.stopPropagation();
+        } else {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+        }
+        form.classList.add('was-validated');
+    });
+
+    // Auto-format phone number
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length >= 6) {
+            value = value.replace(/(\d{3})(\d{3})(\d+)/, '($1) $2-$3');
+        } else if (value.length >= 3) {
+            value = value.replace(/(\d{3})(\d+)/, '($1) $2');
+        }
+        e.target.value = value;
+    });
+
+    // Age validation
+    const dobInput = document.getElementById('date_of_birth');
+    dobInput.addEventListener('change', function(e) {
+        const today = new Date();
+        const birthDate = new Date(e.target.value);
+        const age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        
+        const ageConfirm = document.getElementById('age_confirmation');
+        if (age < 18) {
+            ageConfirm.checked = false;
+            alert('You must be 18 years or older to use this service.');
+        }
+    });
+});
+</script>
+{% endblock %}
